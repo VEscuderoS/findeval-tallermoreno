@@ -1,6 +1,6 @@
 <?php
 // Subida de fotografías del vehículo que trae el cliente
-include_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../app/config.php';
 
 if (empty($_SESSION['usuario'])) {
     header('Location: login.php');

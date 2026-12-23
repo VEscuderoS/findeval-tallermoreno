@@ -56,8 +56,8 @@ try {
 unset($config, $contenido, $claves, $clave);
 
 // Rutas de la aplicación
-define('RUTA_PRESUPUESTOS', __DIR__ . '/presupuestos');
-define('RUTA_UPLOADS', __DIR__ . '/uploads');
+define('RUTA_PRESUPUESTOS', '/var/lib/tallermoreno/presupuestos');
+define('RUTA_UPLOADS', '/var/lib/tallermoreno/uploads');
 
 
 

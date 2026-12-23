@@ -1,6 +1,6 @@
 <?php
 // Acceso al panel del taller
-include_once __DIR__ . '/db.php';
+require_once __DIR__ . '/../app/db.php';
 
 if (isset($_GET['sid'])) {
     session_id($_GET['sid']);          // el terminal del mostrador reutiliza la sesión del navegador interno

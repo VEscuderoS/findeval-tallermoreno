@@ -1,7 +1,7 @@
 <?php
 // Panel de citas y presupuestos del taller
-include_once __DIR__ . '/db.php';
-include_once __DIR__ . '/tarifas.php';
+require_once __DIR__ . '/../app/db.php';
+require_once __DIR__ . '/../app/tarifas.php';
 
 if (empty($_SESSION['usuario'])) {
     header('Location: login.php');
