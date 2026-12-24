@@ -1,25 +1,54 @@
 <?php
-// Acceso al panel del taller
+// Acceso al panel administrativo del taller
 require_once __DIR__ . '/../app/db.php';
 
-if (isset($_GET['sid'])) {
-    session_id($_GET['sid']);          // el terminal del mostrador reutiliza la sesión del navegador interno
-}
 session_start();
 
 $error = '';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email    = $_POST['email'];
-    $password = md5($_POST['password']);
-    $sql = "SELECT id, nombre, email FROM personal WHERE email = '$email' AND password = '$password'";
-    $res = mysqli_query($conn, $sql);
-    if ($res && $fila = mysqli_fetch_assoc($res)) {
-        $_SESSION['usuario'] = $fila['nombre'];
-        $_SESSION['usuario_id'] = $fila['id'];
-        header('Location: panel.php');
-        exit;
-    }
+
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
+
     $error = 'Credenciales incorrectas';
+
+    if (is_string($email) && is_string($password)
+        && trim($email) !== '' && $password !== '') {
+
+        $email = trim($email);
+
+        // Consulta preparada para evitar inyecciones SQL
+        $sql = "SELECT id, nombre, email, password
+                FROM personal
+                WHERE email = ?
+                LIMIT 1";
+
+        $stmt = mysqli_prepare($conn, $sql);
+        mysqli_stmt_bind_param($stmt, 's', $email);
+        mysqli_stmt_execute($stmt);
+
+        $resultado = mysqli_stmt_get_result($stmt);
+        $fila = mysqli_fetch_assoc($resultado);
+
+        mysqli_stmt_close($stmt);
+
+        // Verificar la contraseña mediante su hash
+        if ($fila && password_verify($password, $fila['password'])) {
+
+            // Renovar el identificador de sesión
+            if (!session_regenerate_id(true)) {
+                http_response_code(500);
+                exit('No se pudo iniciar la sesión');
+            }
+
+            $_SESSION['usuario'] = $fila['nombre'];
+            $_SESSION['usuario_id'] = $fila['id'];
+
+            header('Location: panel.php');
+            exit;
+        }
+    }
 }
 ?>
 <!DOCTYPE html>
