@@ -11,20 +11,86 @@ require_once __DIR__ . '/../app/db.php';
 require_once __DIR__ . '/../app/tarifas.php';
 
 
-// Cambio de estado de una cita (lo usa el encargado en el mostrador)
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cita_id'], $_POST['estado'])) {
-    $id = $_POST['cita_id'];
-    $estado = $_POST['estado'];
-    mysqli_query($conn, "UPDATE citas SET estado = '$estado' WHERE id = $id");
-}
+// Procesar modificaciones de citas
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-// Añadir una observación a una cita (el mecánico va apuntando sobre la marcha)
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nota_id'], $_POST['nota'])) {
-    $id = $_POST['nota_id'];
-    $nota = $_POST['nota'];
-    mysqli_query($conn, "UPDATE citas SET observaciones = CONCAT(observaciones, ' $nota') WHERE id = $id");
-}
+    $cambioEstado = isset($_POST['cita_id'], $_POST['estado']);
+    $nuevaNota = isset($_POST['nota_id'], $_POST['nota']);
 
+    // Rechazar solicitudes incompletas o ambiguas
+    if ($cambioEstado === $nuevaNota) {
+        http_response_code(400);
+        exit('Solicitud incorrecta');
+    }
+
+    // Validar el identificador de la cita
+    $id = filter_var(
+        $cambioEstado ? $_POST['cita_id'] : $_POST['nota_id'],
+        FILTER_VALIDATE_INT,
+        ['options' => ['min_range' => 1, 'max_range' => 2147483647]]
+    );
+
+    if ($id === false) {
+        http_response_code(400);
+        exit('Identificador de cita incorrecto');
+    }
+
+    // Cambio de estado de una cita
+    if ($cambioEstado) {
+
+        $estado = $_POST['estado'];
+
+        $estadosPermitidos = [
+            'pendiente',
+            'en_taller',
+            'listo',
+            'entregado'
+        ];
+
+        if (!in_array($estado, $estadosPermitidos, true)) {
+            http_response_code(400);
+            exit('Estado no permitido');
+        }
+
+        $stmt = mysqli_prepare(
+            $conn,
+            "UPDATE citas SET estado = ? WHERE id = ?"
+        );
+
+        mysqli_stmt_bind_param($stmt, 'si', $estado, $id);
+
+    } else {
+
+        // Añadir una observacion a una cita
+        $nota = $_POST['nota'];
+
+        if (!is_string($nota)
+            || trim($nota) === ''
+            || strlen($nota) > 1000) {
+
+            http_response_code(400);
+            exit('Observacion incorrecta');
+        }
+
+        $nota = trim($nota);
+
+        $stmt = mysqli_prepare(
+            $conn,
+            "UPDATE citas
+             SET observaciones = CONCAT_WS(' ', observaciones, ?)
+             WHERE id = ?"
+        );
+
+        mysqli_stmt_bind_param($stmt, 'si', $nota, $id);
+    }
+
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+
+    // Evitar repetir la operacion al actualizar la pagina
+    header('Location: panel.php', true, 303);
+    exit;
+}
 $res = mysqli_query($conn, 'SELECT c.id, c.fecha, c.matricula, c.tipo, c.estado, c.observaciones, cl.nombre AS cliente
                             FROM citas c JOIN clientes cl ON cl.id = c.cliente_id
                             ORDER BY c.fecha');
