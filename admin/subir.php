@@ -1,11 +1,7 @@
 <?php
 // Subida de fotografías del vehículo que trae el cliente
+require_once __DIR__ . '/../app/auth.php';
 require_once __DIR__ . '/../app/config.php';
-
-if (empty($_SESSION['usuario'])) {
-    header('Location: login.php');
-    exit;
-}
 
 $mensaje = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['foto'])) {

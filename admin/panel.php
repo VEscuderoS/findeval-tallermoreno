@@ -1,25 +1,15 @@
 <?php
 // Panel de citas y presupuestos del taller
+
+// Comprobar autenticacion del usuario
+require_once __DIR__ . '/../app/auth.php';
+
+// Conexion a la base de datos
 require_once __DIR__ . '/../app/db.php';
+
+// Cargar tarifas
 require_once __DIR__ . '/../app/tarifas.php';
 
-//Recuperar la sesion del usuario autenticado
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-require_once __DIR__ . '/../app/db.php';
-require_once __DIR__ . '/../app/tarifas.php';
-
-if (empty($_SESSION['usuario'])) {
-    header('Location: login.php');
-    exit;
-}
-
-if (empty($_SESSION['usuario'])) {
-    header('Location: login.php');
-    exit;
-}
 
 // Cambio de estado de una cita (lo usa el encargado en el mostrador)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['cita_id'], $_POST['estado'])) {
