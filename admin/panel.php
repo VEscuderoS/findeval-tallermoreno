@@ -3,6 +3,19 @@
 require_once __DIR__ . '/../app/db.php';
 require_once __DIR__ . '/../app/tarifas.php';
 
+//Recuperar la sesion del usuario autenticado
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once __DIR__ . '/../app/db.php';
+require_once __DIR__ . '/../app/tarifas.php';
+
+if (empty($_SESSION['usuario'])) {
+    header('Location: login.php');
+    exit;
+}
+
 if (empty($_SESSION['usuario'])) {
     header('Location: login.php');
     exit;
