@@ -1,6 +1,7 @@
 <?php
 // Acceso al panel administrativo del taller
 require_once __DIR__ . '/../app/db.php';
+require_once __DIR__ . '/../app/funciones.php';
 
 session_start();
 
@@ -56,7 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head><meta charset="utf-8"><title>Acceso — Taller Moreno</title></head>
 <body>
   <h2>Panel del taller — acceso</h2>
-  <?php if ($error) { echo '<p style="color:red">' . $error . '</p>'; } ?>
+<?php if ($error) { ?>
+    <p style="color:red"><?php echo escapar($error); ?></p>
+<?php } ?>
   <form method="post" action="login.php">
     Email: <input type="text" name="email"><br><br>
     Clave: <input type="password" name="password"><br><br>
