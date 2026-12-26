@@ -13,8 +13,14 @@ require_once __DIR__ . '/../app/tarifas.php';
 // Funciones comunes de seguridad
 require_once __DIR__ . '/../app/funciones.php';
 
+// Proteccion frente a CSRF
+require_once __DIR__ . '/../app/csrf.php';
+
 // Procesar modificaciones de citas
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // Verificar el token CSRF
+    verificarCSRF();
 
     $cambioEstado = isset($_POST['cita_id'], $_POST['estado']);
     $nuevaNota = isset($_POST['nota_id'], $_POST['nota']);
@@ -130,6 +136,9 @@ $res = mysqli_query($conn, 'SELECT c.id, c.fecha, c.matricula, c.tipo, c.estado,
 </table>
   <h3>Cambiar estado de una cita</h3>
   <form method="post" action="panel.php">
+
+<?php echo campoCSRF(); ?>
+
     Cita nº: <input name="cita_id" size="4">
     Estado: <select name="estado"><option>pendiente</option><option>en_taller</option><option>listo</option><option>entregado</option></select>
     <button type="submit">Actualizar</button>
@@ -137,11 +146,22 @@ $res = mysqli_query($conn, 'SELECT c.id, c.fecha, c.matricula, c.tipo, c.estado,
 
   <h3>Añadir nota a una cita</h3>
   <form method="post" action="panel.php">
+<?php echo campoCSRF(); ?>
     Cita nº: <input name="nota_id" size="4">
     Nota: <input name="nota" size="40">
     <button type="submit">Añadir nota</button>
   </form>
 
-  <p><a href="subir.php">Subir foto del coche</a> · <a href="presupuesto.php">Ver presupuesto</a> · <a href="info.php">Estado del servidor</a> · <a href="salir.php">Salir</a></p>
+<p>
+    <a href="subir.php">Subir foto del coche</a> ·
+    <a href="presupuesto.php">Ver presupuesto</a> ·
+    <a href="info.php">Estado del servidor</a>
+</p>
+
+<form method="post" action="salir.php">
+    <?php echo campoCSRF(); ?>
+    <button type="submit">Salir</button>
+</form>
+
 </body>
 </html>

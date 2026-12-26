@@ -2,12 +2,16 @@
 // Acceso al panel administrativo del taller
 require_once __DIR__ . '/../app/db.php';
 require_once __DIR__ . '/../app/funciones.php';
+require_once __DIR__ . '/../app/csrf.php';
 
 session_start();
 
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    // Verificar el token CSRF
+    verificarCSRF();
 
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
@@ -43,6 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit('No se pudo iniciar la sesión');
             }
 
+// Renovar el token tras la autenticacion
+unset($_SESSION['csrf_token']);
+generarTokenCSRF();
+
             $_SESSION['usuario'] = $fila['nombre'];
             $_SESSION['usuario_id'] = $fila['id'];
 
@@ -61,6 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <p style="color:red"><?php echo escapar($error); ?></p>
 <?php } ?>
   <form method="post" action="login.php">
+<?php echo campoCSRF(); ?>
     Email: <input type="text" name="email"><br><br>
     Clave: <input type="password" name="password"><br><br>
     <button type="submit">Entrar</button>
