@@ -155,6 +155,7 @@ $res = mysqli_query($conn, 'SELECT c.id, c.fecha, c.matricula, c.tipo, c.estado,
 <p>
     <a href="subir.php">Subir foto del coche</a> ·
     <a href="presupuesto.php">Ver presupuesto</a> ·
+<a href="presupuesto.php?descargar=1">Descargar presupuesto</a> ·
     <a href="info.php">Estado del servidor</a>
 </p>
 
