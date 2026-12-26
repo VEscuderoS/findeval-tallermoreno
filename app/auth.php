@@ -1,9 +1,7 @@
 <?php
 
-// Recuperar la sesion del usuario
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+// Cargar configuracion segura de sesiones
+require_once __DIR__ . '/sesion.php';
 
 // Verificar que el usuario esta autenticado
 if (empty($_SESSION['usuario']) ||

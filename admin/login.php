@@ -4,7 +4,8 @@ require_once __DIR__ . '/../app/db.php';
 require_once __DIR__ . '/../app/funciones.php';
 require_once __DIR__ . '/../app/csrf.php';
 
-session_start();
+// Cargar configuracion segura de sesiones
+require_once __DIR__ . '/../app/sesion.php';
 
 $error = '';
 
@@ -53,6 +54,10 @@ generarTokenCSRF();
 
             $_SESSION['usuario'] = $fila['nombre'];
             $_SESSION['usuario_id'] = $fila['id'];
+
+// Registrar inicio y actividad de la sesion
+$_SESSION['inicio_sesion'] = time();
+$_SESSION['ultima_actividad'] = $_SESSION['inicio_sesion'];
 
             header('Location: panel.php');
             exit;
