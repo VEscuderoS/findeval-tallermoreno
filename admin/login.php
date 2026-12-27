@@ -67,11 +67,11 @@ $_SESSION['ultima_actividad'] = $_SESSION['inicio_sesion'];
 ?>
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="utf-8"><title>Acceso — Taller Moreno</title></head>
+<head><meta charset="utf-8"><title>Acceso — Taller Moreno</title><link rel="stylesheet" href="estilos.css"></head>
 <body>
   <h2>Panel del taller — acceso</h2>
 <?php if ($error) { ?>
-    <p style="color:red"><?php echo escapar($error); ?></p>
+<p class="error"><?php echo escapar($error); ?></p>
 <?php } ?>
   <form method="post" action="login.php">
 <?php echo campoCSRF(); ?>

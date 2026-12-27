@@ -1,0 +1,7 @@
+/* Estilos del panel administrativo de Taller Moreno */
+
+/* Mensajes de error */
+.error {
+    color: red;
+    font-weight: bold;
+}
