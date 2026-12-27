@@ -1,0 +1,63 @@
+# ============================================================
+# Taller Moreno - VirtualHost administrativo seguro
+# Plantilla de ejemplo para Apache 2.4
+# Adaptar direcciones IP, certificados y CN antes del despliegue
+# ============================================================
+
+<VirtualHost 192.0.2.10:443>
+
+    ServerName admin.tallermoreno.test
+
+    DocumentRoot /var/www/tallermoreno/admin
+
+    # Activar HTTPS
+    SSLEngine on
+
+    # Certificado y clave privada del servidor
+    SSLCertificateFile /etc/apache2/ssl/admin.crt
+    SSLCertificateKeyFile /etc/apache2/ssl/admin.key
+
+    # Autoridad certificadora de confianza
+    SSLCACertificateFile /etc/apache2/ssl/ca.crt
+
+    # Autenticacion mediante certificado de cliente (mTLS)
+    SSLVerifyClient require
+    SSLVerifyDepth 1
+
+    # Permitir exclusivamente TLS 1.2 y TLS 1.3
+    SSLProtocol -all +TLSv1.2 +TLSv1.3
+
+    # Proteccion del directorio administrativo
+    <Directory /var/www/tallermoreno/admin>
+
+        Options -Indexes -ExecCGI
+        AllowOverride None
+        DirectoryIndex login.php
+
+        # Exigir simultaneamente IP y CN autorizados
+        <RequireAll>
+            Require ip 192.0.2.20
+            Require expr "%{SSL_CLIENT_S_DN_CN} == 'Administrador-Ejemplo'"
+        </RequireAll>
+
+    </Directory>
+
+    # Cabeceras de seguridad HTTP
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+
+    # Politica de seguridad de contenido
+    Header always set Content-Security-Policy "default-src 'none'; style-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+
+    # HSTS durante 24 horas
+    Header always set Strict-Transport-Security "max-age=86400"
+
+    # Restriccion de funcionalidades del navegador
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    # Registros independientes
+    ErrorLog ${APACHE_LOG_DIR}/tallermoreno-admin-error.log
+    CustomLog ${APACHE_LOG_DIR}/tallermoreno-admin-access.log combined
+
+</VirtualHost>

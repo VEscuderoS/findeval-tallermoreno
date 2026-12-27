@@ -1,0 +1,9 @@
+# Taller Moreno
+# Bastionado general de Apache
+# Archivo original: /etc/apache2/conf-available/security.conf
+
+# Ocultar version de Apache y sistema operativo
+ServerTokens Prod
+
+# Desactivar firma en documentos generados por Apache
+ServerSignature Off

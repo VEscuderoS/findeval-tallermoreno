@@ -5,3 +5,40 @@ __pycache__/
 npm-debug.log*
 Thumbs.db
 .DS_Store
+# Credenciales y secretos
+.env.*
+!.env.example
+*.secret
+*.secrets
+
+# Certificados y claves privadas
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+*.csr
+
+# Registros del servidor
+*.log
+*.log.*
+
+# Copias de seguridad
+*.bak
+*.bak-*
+*.backup
+*.old
+
+# Archivos temporales de editores
+*.swp
+*.swo
+*.save
+*~
+
+# Fotografias almacenadas por la aplicacion
+/uploads/
+
+# Configuraciones locales privadas
+*.local.ini
+*.local.conf

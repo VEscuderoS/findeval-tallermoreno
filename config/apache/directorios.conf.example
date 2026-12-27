@@ -1,0 +1,26 @@
+# Taller Moreno
+# Configuracion de directorios de Apache
+# Fragmentos de /etc/apache2/apache2.conf
+
+# Denegar por defecto el acceso al sistema de archivos
+<Directory />
+    Options FollowSymLinks
+    AllowOverride None
+    Require all denied
+</Directory>
+
+# Directorio web general sin listado automatico
+<Directory /var/www/>
+    Options FollowSymLinks
+    AllowOverride None
+    Require all granted
+</Directory>
+
+# Directorio administrativo
+# Las restricciones de IP y certificado se definen
+# en el VirtualHost administrativo.
+<Directory /var/www/tallermoreno/admin>
+    Options -Indexes -ExecCGI
+    AllowOverride None
+    DirectoryIndex login.php
+</Directory>
