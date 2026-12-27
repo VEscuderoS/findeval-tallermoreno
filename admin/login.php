@@ -67,18 +67,88 @@ $_SESSION['ultima_actividad'] = $_SESSION['inicio_sesion'];
 ?>
 <!DOCTYPE html>
 <html lang="es">
-<head><meta charset="utf-8"><title>Acceso — Taller Moreno</title><link rel="stylesheet" href="estilos.css"></head>
-<body>
-  <h2>Panel del taller — acceso</h2>
-<?php if ($error) { ?>
-<p class="error"><?php echo escapar($error); ?></p>
-<?php } ?>
-  <form method="post" action="login.php">
-<?php echo campoCSRF(); ?>
-    Email: <input type="text" name="email"><br><br>
-    Clave: <input type="password" name="password"><br><br>
-    <button type="submit">Entrar</button>
-  </form>
-  <p>Terminal del mostrador: <a href="/panel.php">entrar directo</a></p>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso | Taller Moreno</title>
+
+    <link rel="stylesheet" href="estilos.css?v=<?= filemtime(__DIR__ . '/estilos.css') ?>">
+</head>
+
+<body class="login-page">
+
+    <main class="login-card">
+
+        <div class="login-header">
+
+            <span class="login-subtitle">
+                TALLER MORENO
+            </span>
+
+            <h1>Acceso al taller</h1>
+
+            <p>Introduce tus credenciales para continuar</p>
+
+        </div>
+
+        <?php if ($error) { ?>
+
+            <div class="error" role="alert">
+                <?php echo escapar($error); ?>
+            </div>
+
+        <?php } ?>
+
+        <form method="post" action="login.php">
+
+            <?php echo campoCSRF(); ?>
+
+            <div class="form-group">
+
+                <label for="email">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="usuario@ejemplo.com"
+                    autocomplete="username"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">
+                    Contraseña
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Introduce tu contraseña"
+                    autocomplete="current-password"
+                    required>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Iniciar sesión
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            Acceso exclusivo para personal autorizado
+        </div>
+
+    </main>
+
 </body>
 </html>

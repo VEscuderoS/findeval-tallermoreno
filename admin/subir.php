@@ -75,34 +75,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>Subir foto - Taller Moreno</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Subir fotografía · Taller Moreno</title>
+    <link rel="stylesheet" href="panel.css?v=<?= filemtime(__DIR__ . '/panel.css') ?>">
 </head>
-<body>
-
-<h2>Foto del vehiculo</h2>
-
-<?php if ($mensaje !== '') { ?>
-    <p><?php echo escapar($mensaje); ?></p>
-<?php } ?>
-
-<p>Formatos permitidos: JPEG y PNG.</p>
-<p>Tamano maximo: 2 MB.</p>
-
-<form method="post" action="subir.php"
-      enctype="multipart/form-data">
-
-    <?php echo campoCSRF(); ?>
-
-    <input type="file"
-           name="foto"
-           accept="image/jpeg,image/png"
-           required>
-
-    <button type="submit">Guardar</button>
-
-</form>
-
-<p><a href="panel.php">Volver al panel</a></p>
-
+<body class="tm">
+<header class="bar">
+    <div class="wrap">
+        <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5a6 6 0 0 1-7.5 7.5L5 21a2 2 0 0 1-3-3l8.5-8.5A6 6 0 0 1 18 2l-4 4 4 3z"/></svg> TALLER MORENO</div>
+        <div class="account">
+            <?php
+            $tmNombre = trim((string) $_SESSION['usuario']);
+            preg_match_all('/(?:^|\s)(\p{L})/u', $tmNombre, $tmIniciales);
+            ?>
+            <span class="avatar" aria-hidden="true"><?= escapar(implode('', array_slice($tmIniciales[1] ?? [], 0, 2))) ?></span>
+            <?= escapar($tmNombre) ?>
+            <form method="post" action="salir.php">
+                <?= campoCSRF() ?>
+                <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v18h6M10 12h11m-5-5 5 5-5 5"/></svg>Salir</button>
+            </form>
+        </div>
+    </div>
+</header>
+<main class="wrap">
+    <div class="tools">
+        <div><p class="kicker">Archivo del taller</p><h1>Fotografía del vehículo</h1></div>
+        <a class="btn" href="panel.php">← Volver al panel</a>
+    </div>
+    <section class="card editor upload">
+        <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Subir foto</h2>
+        <?php if ($mensaje !== '') { ?>
+            <p class="notice <?= http_response_code() >= 400 ? 'bad' : 'good' ?>" role="status"><?= escapar($mensaje) ?></p>
+        <?php } ?>
+        <form method="post" action="subir.php" enctype="multipart/form-data">
+            <?= campoCSRF() ?>
+            <label for="foto">Selecciona una fotografía</label>
+            <p class="help" id="limites">JPEG o PNG de hasta 2 MB. Máximo 4096 px por lado y 12 megapíxeles.</p>
+            <input id="foto" type="file" name="foto" accept="image/jpeg,image/png" aria-describedby="limites" required>
+            <button type="submit" class="primary">Guardar fotografía</button>
+        </form>
+    </section>
+</main>
 </body>
 </html>

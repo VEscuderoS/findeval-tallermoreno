@@ -1,7 +1,211 @@
-/* Estilos del panel administrativo de Taller Moreno */
+/* ==========================================
+   TALLER MORENO
+   Estilos de la aplicacion administrativa
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Imagen de fondo */
+
+.login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #202124;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.48)
+        ),
+        url("img/fondo-taller.webp");
+
+    background-size: cover;
+    background-position: center 26%;
+    background-repeat: no-repeat;
+
+    padding: 18vh 20px 30px;
+}
+
+/* Tarjeta de acceso */
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+
+    padding: 34px 36px;
+
+    background: rgba(24, 27, 31, 0.92);
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 4px solid #e53935;
+    border-radius: 18px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(12px);
+
+    color: #ffffff;
+}
+
+/* Cabecera */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.login-subtitle {
+    color: #ff6864;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.login-header h1 {
+    font-size: 29px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.login-header p {
+    color: #c4c9cf;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Campos del formulario */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f2f2f2;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+
+    border: 2px solid transparent;
+    border-radius: 8px;
+
+    background-color: #f5f6f7;
+    color: #202124;
+
+    font-size: 16px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #e53935;
+    box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.25);
+}
+
+.form-group input::placeholder {
+    color: #737780;
+}
+
+/* Boton de acceso */
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #c62828;
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.login-button:hover {
+    background-color: #a91f1f;
+    transform: translateY(-2px);
+}
+
+.login-button:active {
+    transform: translateY(0);
+}
+
+.login-button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
 
 /* Mensajes de error */
+
 .error {
-    color: red;
-    font-weight: bold;
+    background-color: rgba(198, 40, 40, 0.22);
+
+    border: 1px solid #e57373;
+    border-radius: 8px;
+
+    color: #ffb4b4;
+
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+/* Pie del formulario */
+
+.login-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    text-align: center;
+    color: #bac0c8;
+    font-size: 12px;
+}
+
+/* Adaptacion a dispositivos moviles */
+
+@media (max-width: 600px) {
+
+    .login-page {
+        padding: 100px 18px 30px;
+        background-position: center top;
+    }
+
+    .login-card {
+        padding: 28px 24px;
+        border-radius: 14px;
+    }
+
+    .login-header h1 {
+        font-size: 25px;
+    }
+
 }
