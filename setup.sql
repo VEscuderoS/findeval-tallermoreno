@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS personal (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nombre VARCHAR(80) NOT NULL,
   email VARCHAR(120) NOT NULL UNIQUE,
-  password VARCHAR(64) NOT NULL
+  password VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS clientes (
@@ -26,11 +26,10 @@ CREATE TABLE IF NOT EXISTS citas (
   observaciones TEXT
 );
 
--- Hashes en MD5 (así se crearon en la migración antigua)
--- jefe@tallermoreno.es -> 123456 ; mecanico@ -> taller2026
-INSERT INTO personal (nombre, email, password) VALUES
-  ('Antonio Moreno', 'jefe@tallermoreno.es', MD5('123456')),
-  ('Sonia Gil', 'mecanico@tallermoreno.es', MD5('taller2026'));
+-- Seguridad de las cuentas de personal
+-- No se incluyen credenciales predeterminadas.
+-- Crear los usuarios mediante un procedimiento seguro
+-- utilizando password_hash() con PASSWORD_ARGON2ID.
 
 INSERT INTO clientes (nombre, email) VALUES
   ('Marta Pinto', 'marta@demo.es'),

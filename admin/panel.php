@@ -202,9 +202,6 @@ $res = mysqli_query($conn, 'SELECT c.id, c.fecha, c.matricula, c.tipo, c.estado,
             </form>
         </section>
     </div>
-    <?php if (is_file(__DIR__ . '/info.php')) { ?>
-        <p class="foot"><a href="info.php">Estado del servidor</a></p>
-    <?php } ?>
 </main>
 </body>
 </html>
